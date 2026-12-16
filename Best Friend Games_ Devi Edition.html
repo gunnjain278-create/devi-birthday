@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Best Friend Games: Devi Edition</title>
+<meta name="claude:search" content="A playable birthday gift page for a best friend with four games: a Wordle, a 5x5 Queens puzzle, a Connections puzzle about inside jokes, and a guess-what-I’m-thinking quiz. It ends with a birthday message. Similar to NYT games."/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e3f3fd;--g2:#9fcdf0;--fg:#14305a;--card:#ffffff;--line:#b5d6ee;--acc:#ffc928;--msg:#1d5fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2547;--g2:#1d4f8c;--fg:#eaf4ff;--card:#16335f;--line:#34507d;--acc:#ffc928;--msg:#ffd966}}
+:root[data-theme="dark"]{--bg:#0f2547;--g2:#1d4f8c;--fg:#eaf4ff;--card:#16335f;--line:#34507d;--acc:#ffc928;--msg:#ffd966}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);background:linear-gradient(180deg,var(--bg) 0%,var(--g2) 100%) fixed;color:var(--fg);font:16px/1.5 Georgia,serif;text-align:center}
+main{max-width:460px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:26px;margin:8px 0}h2{font-size:21px;margin:4px 0}p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;font-weight:700;background:var(--acc);color:#1f2a44;border:0;border-radius:10px;padding:9px 16px;margin:6px 3px;cursor:pointer}
+button.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.sec{display:none}body.solo #n1,body.solo #n2,body.solo #n3{display:none!important}.sec.on{display:block}
+.row{display:flex;gap:5px;justify-content:center;margin:5px 0}
+.t{width:50px;height:50px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 24px sans-serif;text-transform:uppercase}
+.g{background:#16a34a;color:#fff;border-color:#16a34a}.y{background:#ca8a04;color:#fff;border-color:#ca8a04}.x{background:#6b6270;color:#fff;border-color:#6b6270}
+.k{width:30px;padding:9px 0;margin:2px;font:600 14px sans-serif;background:var(--line);color:var(--fg)}
+.msg{min-height:26px;font-weight:700;color:var(--msg)}
+#qb{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:min(90vw,340px);margin:10px auto}
+#qb div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;border-radius:4px;color:#2b2230}
+#qb div.bad{outline:3px solid #dc2626}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font:13px sans-serif}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#cg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#cg div,.sv{padding:14px 2px;border-radius:8px;background:var(--line);font:700 12px sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:52px}
+#cg div.s{background:var(--fg);color:var(--bg)}
+.sv{grid-column:1/-1;cursor:default;flex-direction:column;color:#2b2230}
+input{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.ans{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px}
+</style></head><body><main>
+
+<section class="sec on" id="s0"><div class="card"><div style="font-size:44px">🌻</div>
+<h1>Best Friend Games: Devi Edition</h1>
+<p>Four games, made only for you. Every answer is something only the two of us would know.</p>
+<p><i>Happy birthday, Devi! 🌻</i></p><button onclick="go(1)">Let’s play</button></div></section>
+
+<section class="sec" id="s1"><div class="card"><h2>Game 1: Wordle</h2>
+<p>Guess the 5-letter word. Hint: we’ll never agree on it, but we both love it.</p>
+<div id="wb"></div><div class="msg" id="wm"></div><div id="kb"></div>
+<button id="n1" class="alt" style="display:none" onclick="go(2)">Next game →</button></div></section>
+
+<section class="sec" id="s2"><div class="card"><h2>Game 2: Queens, Devi Edition</h2>
+<p>Place one 👑 in every row, column and colour. No two Devis may touch, not even diagonally.</p>
+<div id="qb"></div><div class="lg" id="ql"></div>
+<button onclick="qcheck()">Check</button><button class="alt" onclick="qreset()">Reset</button>
+<div class="msg" id="qm"></div>
+<button id="n2" class="alt" style="display:none" onclick="go(3)">Next game →</button></div></section>
+
+<section class="sec" id="s3"><div class="card"><h2>Game 3: Connections</h2>
+<p>Find four groups of four. Pick 4 tiles, then tap Submit.</p>
+<div id="cg"></div><div class="msg" id="cm"></div>
+<button onclick="csub()">Submit</button><button class="alt" onclick="cshuf()">Shuffle</button>
+<button id="n3" class="alt" style="display:none" onclick="go(4)">Next game →</button></div></section>
+
+<section class="sec" id="s4"><div class="card"><h2>Game 4: Guess what I’m thinking</h2>
+<p>I secretly decided the answers. Can you guess?</p>
+<p><b id="qn"></b></p><p id="qq"></p>
+<input id="qi" placeholder="Your guess…"><button id="qbtn" onclick="qrev()">Check my answer</button>
+<div class="ans" id="qa" style="display:none"></div>
+<button id="qnx" class="alt" style="display:none" onclick="qnext()">Next →</button><button id="qgo" style="display:none" onclick="go(5)">Open your birthday message 💛</button></div></section>
+
+<section class="sec" id="s5"><div class="card"><div style="font-size:44px">🌻</div>
+<h2>Five regions. Five crowns.<br>But there’s only one Devi of my life.</h2>
+<p>You made it through all four games. Of course you did.</p>
+<p>Every moment with you is crazy and memorable, and no distance has ever changed that. Thank you for being my person, my gossip partner and my sunset buddy.</p>
+<p>One day we’re going to stand at Safdarjung Tomb together, and the whole world will find out we’re so damn amazing.</p>
+<p><b>Happy birthday, my Devi. 💛</b></p></div></section>
+
+<script>
+function go(n){document.querySelectorAll('.sec').forEach((e,i)=>e.classList.toggle('on',i==n));scrollTo(0,0)}
+let solo=0;const V={wordle:1,queens:2,connections:3,quiz:4};function route(){const h=location.hash.slice(1);if(V[h]){solo=1;document.body.classList.add('solo');go(V[h])}}addEventListener('hashchange',route);route();
+// Wordle
+const W='MUSIC';let wr=0,wc=0,wg=[],wd=false;const wb=document.getElementById('wb');
+for(let r=0;r<6;r++){const d=document.createElement('div');d.className='row';for(let c=0;c<5;c++){const t=document.createElement('div');t.className='t';d.appendChild(t)}wb.appendChild(d)}
+const kb=document.getElementById('kb');['QWERTYUIOP','ASDFGHJKL','⏎ZXCVBNM⌫'].forEach(s=>{const d=document.createElement('div');d.className='row';[...s].forEach(ch=>{const b=document.createElement('button');b.className='k';b.textContent=ch;b.onclick=()=>key(ch);d.appendChild(b)});kb.appendChild(d)});
+document.addEventListener('keydown',e=>{if(!document.getElementById('s1').classList.contains('on')||e.ctrlKey||e.metaKey)return;if(e.key=='Enter')key('⏎');else if(e.key=='Backspace')key('⌫');else if(/^[a-z]$/i.test(e.key))key(e.key.toUpperCase())});
+function key(k){if(wd)return;const row=wb.children[wr];
+if(k=='⌫'){if(wc>0){wc--;row.children[wc].textContent=''}}
+else if(k=='⏎'){if(wc<5){wm('Need 5 letters');return}
+let g=[...row.children].map(t=>t.textContent).join(''),res=Array(5).fill('x'),pool=[...W];
+for(let i=0;i<5;i++)if(g[i]==W[i]){res[i]='g';pool[i]=null}
+for(let i=0;i<5;i++)if(res[i]=='x'){const j=pool.indexOf(g[i]);if(j>-1){res[i]='y';pool[j]=null}}
+res.forEach((c,i)=>row.children[i].classList.add(c));
+[...kb.querySelectorAll('.k')].forEach(b=>{const i=g.indexOf(b.textContent);if(i>-1&&!b.classList.contains('g')){const c=res[[...g].findIndex((x,j)=>x==b.textContent&&res[j]=='g')>-1?[...g].findIndex((x,j)=>x==b.textContent&&res[j]=='g'):i];b.className='k '+c;b.style.color='#fff'}});
+if(g==W){wd=true;wm('MUSIC! 🎶 You solved it in '+(wr+1)+'/6');document.getElementById('n1').style.display='inline-block'}
+else if(++wr==6){wd=true;wm('It was MUSIC 🎶 (we still don’t agree on it)');document.getElementById('n1').style.display='inline-block'}else wc=0}
+else if(wc<5){row.children[wc].textContent=k;wc++}}
+function wm(t){document.getElementById('wm').textContent=t}
+// Queens
+const QG=[[1,1,1,2,0],[1,1,1,2,0],[3,1,1,2,2],[3,3,4,4,2],[3,3,4,4,2]],QS=[4,1,3,0,2];
+const QC=['#ffd23f','#8ecdf5','#5b9bd5','#b8c7f5','#9fe0ee'],QN=['Sunset Zone','Gossip Corner','Food Fights','Safdarjung Zone','Zero Fucks Zone'];
+let Q=Array.from({length:5},()=>Array(5).fill(0));const qb=document.getElementById('qb');
+document.getElementById('ql').innerHTML=QN.map((n,i)=>`<span><i style="background:${QC[i]}"></i>${n}</span>`).join('');
+function qdraw(bad=[]){qb.innerHTML='';for(let r=0;r<5;r++)for(let c=0;c<5;c++){const d=document.createElement('div');d.style.background=QC[QG[r][c]];d.textContent=Q[r][c]?'👑':'';if(bad.some(b=>b[0]==r&&b[1]==c))d.className='bad';d.onclick=()=>{Q[r][c]^=1;document.getElementById('qm').textContent='';qdraw()};qb.appendChild(d)}}
+function qreset(){Q=Q.map(r=>r.map(()=>0));document.getElementById('qm').textContent='';qdraw()}
+function qcheck(){const p=[];Q.forEach((r,i)=>r.forEach((v,j)=>v&&p.push([i,j])));const bad=new Set;
+p.forEach((a,i)=>p.forEach((b,j)=>{if(i<j&&(a[0]==b[0]||a[1]==b[1]||QG[a[0]][a[1]]==QG[b[0]][b[1]]||(Math.abs(a[0]-b[0])<2&&Math.abs(a[1]-b[1])<2))){bad.add(i);bad.add(j)}}));
+const m=document.getElementById('qm');
+if(bad.size){m.textContent='Some Devis clash. Check the red ones.';qdraw([...bad].map(i=>p[i]));return}
+if(p.length<5){m.textContent='So far so good. Keep placing 👑 ('+p.length+'/5)';return}
+m.textContent='Solved! Five regions, five crowns, one Devi. 👑';document.getElementById('n2').style.display='inline-block'}
+qdraw();
+// Connections
+const CG=[['Things we play',['WORDLE','WEND','ZIP','PINPOINT'],'#ffd23f'],['Our iconic vocabulary',['HUME KYA','ZERO FUCKS','SO DAMN AMAZING','ALWAYS RIGHT'],'#9fe0ee'],['Things we disagree on',['FOOD','MUSIC','PHOTOS','FASHION'],'#7fb2e8'],['The usual suspects',['HANSIKA','SHREY','VISHAKHA','JYOTIRMOY'],'#b8c7f5']];
+let tiles=CG.flatMap((g,i)=>g[1].map(t=>[t,i])),sel=new Set,done=0;
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+function cdraw(){const g=document.getElementById('cg');g.innerHTML='';
+CG.forEach((x,i)=>{if(x.solved){const d=document.createElement('div');d.className='sv';d.style.background=x[2];d.innerHTML=`<b>${x[0].toUpperCase()}</b><span>${x[1].join(', ')}</span>`;g.appendChild(d)}});
+tiles.forEach(t=>{const d=document.createElement('div');d.textContent=t[0];if(sel.has(t[0]))d.className='s';d.onclick=()=>{if(sel.has(t[0]))sel.delete(t[0]);else if(sel.size<4)sel.add(t[0]);cdraw()};g.appendChild(d)})}
+function cshuf(){shuf(tiles);cdraw()}
+function csub(){const m=document.getElementById('cm');if(sel.size<4){m.textContent='Pick 4 tiles';return}
+const pick=tiles.filter(t=>sel.has(t[0])),cnt=[0,0,0,0];pick.forEach(t=>cnt[t[1]]++);const best=Math.max(...cnt),gi=cnt.indexOf(best);
+if(best==4){CG[gi].solved=1;tiles=tiles.filter(t=>t[1]!=gi);sel.clear();m.textContent='Yes! '+CG[gi][0]+' ✨';if(++done==4){m.textContent='All four found. You know us too well! 💛';document.getElementById('n3').style.display='inline-block'}}
+else m.textContent=best==3?'One away…':'Not quite. Try again!';cdraw()}
+shuf(tiles);cdraw();
+// Quiz
+const QZ=[['What is one thing you cannot live without?','ME. Obviously. 😎','Rude to even guess anything else.'],['Where is one place we absolutely must visit together?','Safdarjung Tomb','Our college-days mission. It’s still waiting for us.'],['What’s one thing we always say?','We are so damn amazing','Facts only.'],['What’s your most predictable behaviour?','Laughing instantly whenever you see my bum dance, irrespective of your mood.','Every. Single. Time.'],['What instantly reminds me of you?','Sunsets 🌇','Golden, warm and impossible to ignore.'],['What is one thing that defines our friendship?','Having the same outlook towards life','Different tastes, same brain.'],['If I had to describe our time together in one sentence, what would I say?','Every moment spent with you is crazy and memorable.','And there are many more to come.']];
+let qi=0,sc=0;function qshow(){document.getElementById('qbtn').style.display='inline-block';document.getElementById('qn').textContent='Question '+(qi+1)+' of '+QZ.length;document.getElementById('qq').textContent=QZ[qi][0];document.getElementById('qi').value='';document.getElementById('qi').disabled=false;document.getElementById('qa').style.display='none';document.getElementById('qnx').style.display='none'}
+function qrev(){const a=document.getElementById('qa');const v=grade(document.getElementById('qi').value);sc+=v;document.getElementById('qbtn').style.display='none';a.innerHTML=(v==1?'✅ Correct! +1':v?'🌗 Close! +½':'❌ Not this time')+'<br>My answer: <b>'+QZ[qi][1]+'</b><br>'+QZ[qi][2];a.style.display='block';document.getElementById('qi').disabled=true;const n=document.getElementById('qnx');n.textContent=qi==QZ.length-1?'Finish 🎉':'Next →';n.style.display='inline-block'}
+const N0=/(?!)/,R=[[/\b(me|you|u)\b/,N0],[/safdar|tomb/,/qutub|humayun|lodhi|fort|delhi|monument/],[/damn amazing|we are amazing|so amazing/,/amazing|awesome|damn|farak|zero/],[/laugh|giggl|hans|hasn|bum|butt|dance/,/smile|happy|mood|cheer|funny/],[/sunset|sun set/,/sun|sky|evening|orange|golden|dusk|beach|cloud/],[/outlook|same (opinion|thought|view|mindset|wavelength|way|thinking)|perspective|mindset|wavelength|similar (opinion|thinking|view)/,/trust|honest|support|understand|opinion|thought|value|vibe|gossip|loyal|bond|connect/],[/crazy|memorable/,/fun|amazing|chaos|special|best|unforgettable|wild|insane|mad|beautiful|happy|laugh/]];
+function grade(s){s=s.toLowerCase();return R[qi][0].test(s)?1:R[qi][1].test(s)?.5:0}
+function qnext(){if(++qi<QZ.length){qshow();return}const t=['Okay, we need a rematch (and more gossip)! 😂','Not bad, but I expected better from my Devi!','Okay okay, you know us!','Practically telepathic. 💛','PERFECT. You are officially the Devi of my life. 👑'];const i=sc==7?4:sc>=6?3:sc>=4?2:sc>=2?1:0;document.getElementById('qn').textContent='Final score';document.getElementById('qq').innerHTML='<span style="font-size:38px"><b>'+sc+' / '+QZ.length+'</b></span><br>'+t[i];['qi','qbtn','qa','qnx'].forEach(x=>document.getElementById(x).style.display='none');if(!solo)document.getElementById('qgo').style.display='inline-block'}
+qshow();
+</script></main></body></html>
